@@ -1,27 +1,56 @@
+/* ===== CSS Variables for easy theming ===== */
+:root {
+  --primary-color: #be1494;
+  --primary-dark: #1b5f8c;
+  --bg-color: rgb(218, 16, 160);
+  --form-bg: rgb(209, 169, 188);
+  --white: #fff;
+  --text-color: #333;
+}
+
+/* ===== Body Styling ===== */
 body {
-  padding: 0;
   margin: 0;
-  background: linear-gradient(  rgb(218, 16, 160) );
   font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg-color), var(--primary-dark));
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* ===== Form Container ===== */
+.form-container {
+  background: var(--form-bg);
+  width: 90%;
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative effect with pseudo-elements */
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  opacity: 0.3;
 }
 
 h1 {
-  background: #ffffff;
+  background: var(--white);
   padding: 10px;
   border-radius: 5px;
-  margin-bottom: 20px;
+  text-align: center;
+  animation: slideDown 1s ease-in-out;
 }
 
-.form-container {
-  background:  rgb(209, 169, 188);
-  width: 90%;
-  max-width: 500px;
-  padding: 20px 30px;
-  margin: 30px auto;
-  border-radius: 10px;
-  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
-}
-
+/* ===== Form Elements ===== */
 .form-group {
   display: flex;
   align-items: center;
@@ -31,7 +60,7 @@ h1 {
 label {
   width: 150px;
   font-weight: bold;
-  color: #333;
+  color: var(--text-color);
 }
 
 input, select {
@@ -40,49 +69,60 @@ input, select {
   border-radius: 5px;
   border: 1px solid #ccc;
   outline: none;
+  transition: all 0.3s ease;
 }
 
 input:focus, select:focus {
-  border-color: #dd0fa9;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px var(--primary-color);
 }
 
+/* Radio button layout */
 .radio-group {
   display: flex;
   gap: 15px;
 }
 
+/* ===== Submit Button ===== */
 .key {
   font-size: 16px;
   cursor: pointer;
   padding: 10px;
-  background: #be1494;
+  background: var(--primary-color);
   color: white;
   border: none;
   border-radius: 5px;
   width: 100%;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .key:hover {
-  background: #1b5f8c;
+  background: var(--primary-dark);
+  transform: scale(1.05);
 }
 
-.submit-btn {
-  justify-content: center;
-}
-
+/* ===== Responsive ===== */
 @media (max-width: 600px) {
   .form-group {
     flex-direction: column;
     align-items: flex-start;
   }
-
   label {
     width: 100%;
     margin-bottom: 5px;
   }
-
   input, select {
     width: 100%;
   }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
